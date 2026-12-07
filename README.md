@@ -36,7 +36,8 @@ commands `:YaziToggle` and `:YaziResize` are available after setup.
 - Yazi keeps its native `q` behavior.
 - Selected files open in the normal Neovim window that launched the session.
   Picker mode hides the float after opening; `picker = false` keeps it visible.
-- `nvim .` opens the directory in the floating file manager automatically.
+- `nvim .` and `:edit {directory}` open the directory in the floating file
+  manager automatically.
 - `l`, `<Enter>`, `<C-o>`, `<C-x>`, `<C-v>`, `<C-t>`, and `~` provide the
   integrated open and view-mode actions.
 

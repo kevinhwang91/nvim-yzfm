@@ -25,6 +25,24 @@ function M.setup(userOpts)
         group = group,
         callback = session.resizeWindow,
     })
+    api.nvim_create_autocmd('BufEnter', {
+        group = group,
+        callback = function(event)
+            local buffer = event.buf
+            local path = api.nvim_buf_get_name(buffer)
+            if path == '' or vim.fn.isdirectory(path) ~= 1 then
+                return
+            end
+
+            vim.schedule(function()
+                if not api.nvim_buf_is_valid(buffer) or api.nvim_get_current_buf() ~= buffer or
+                    vim.fn.isdirectory(path) ~= 1 then
+                    return
+                end
+                M.open(path)
+            end)
+        end,
+    })
 
     api.nvim_create_user_command('YaziToggle', function()
         M.toggle()
